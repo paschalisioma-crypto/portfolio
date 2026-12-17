@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 900">
+<defs><pattern id="mesh" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.8" fill="#172d2c"/></pattern><pattern id="rule" width="12" height="20" patternUnits="userSpaceOnUse"><path d="M0 0v16" stroke="#172d2c" stroke-width="4"/></pattern></defs>
+<path fill="#fae9bc" d="M0 0H800V900H0Z"/>
+<circle cx="400" cy="455" r="341" fill="#fc5126"/>
+<g font-family="Arial,sans-serif" font-weight="900" fill="#172d2c">
+<text x="36" y="65" font-size="26" letter-spacing="5">WARRI</text><text x="760" y="65" font-size="26" text-anchor="end">FM / 01</text>
+<text x="29" y="253" font-size="218" textLength="738" lengthAdjust="spacingAndGlyphs">DELTA</text>
+<g transform="rotate(-9 400 510)">
+<rect x="116" y="384" width="608" height="362" rx="40"/>
+<rect x="206" y="302" width="388" height="130" rx="16" fill="none" stroke="#172d2c" stroke-width="22"/>
+<rect x="95" y="360" width="608" height="362" rx="40" fill="#008c88" stroke="#172d2c" stroke-width="10"/>
+<rect x="120" y="385" width="558" height="312" rx="22"/>
+<circle cx="285" cy="541" r="140" fill="#fae9bc"/><circle cx="285" cy="541" r="131" fill="url(#mesh)"/><circle cx="285" cy="541" r="27" fill="#fc5126"/>
+<path fill="#fae9bc" d="M451 438h194v65H451z"/><rect x="460" y="448" width="176" height="22" fill="url(#rule)"/><path d="M565 438v65" stroke="#fc5126" stroke-width="7"/>
+<g fill="#fae9bc"><circle cx="499" cy="566" r="39"/><circle cx="597" cy="566" r="39"/><path d="M461 644h175" stroke="#fae9bc" stroke-width="25" stroke-dasharray="27 10"/></g><path d="M499 536v22m98-22v22" stroke="#172d2c" stroke-width="5"/>
+</g><text x="40" y="856" font-size="43" letter-spacing="3">SOUND OF THE CITY</text><text x="760" y="856" font-size="43" text-anchor="end">♫</text></g></svg>
