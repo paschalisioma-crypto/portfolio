@@ -9,8 +9,10 @@ Explore product advertising, architectural visualisation, portrait retouching an
 
 ![The Signal Keeper](hero.webp)
 
+[Contact Okoh Paschal Isioma](mailto:paschalisioma@gmail.com)
+
 ## Technical notes
 
-The viewer composites generated image pairs with grayscale masks in HTML Canvas. The story uses a separate audio cue for its projection reveal. The radio uses Blender Cycles renders. Photoshop notes describe how to recreate selected effects.
+The viewer composites paired images with grayscale masks in HTML Canvas. The story uses a separate audio cue for its projection reveal. The radio uses Blender Cycles renders. Photoshop notes describe how to recreate selected effects.
 
 Serve the repository root with a static web server. No build or API keys are required.

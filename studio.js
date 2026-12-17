@@ -60,13 +60,20 @@ o:['Separate masks cover the carved door, stonework, step and pavement. Toggle t
 }
 async function openStudy(k){
  let request=++serial;key=k;assets=null
- $('#status').textContent='Loading images…';ctx.clearRect(0,0,W,H)
+ $('#status').textContent='';$('#viewer').classList.add('pending');$('#cover').src='studio/'+k+'2.webp';ctx.clearRect(0,0,W,H)
  let [short,type,title,brief]=projects[k]
  $('#type').textContent=type;$('#title').textContent=title;$('#brief').textContent=brief;$('#full').href='studio/'+k+'2.webp'
  document.querySelectorAll('.projects button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===k))
  $('#notes').innerHTML=projects[k].slice(6).map((v,i)=>'<div><h3>'+['Selection','Layer decisions','Quality check'][i]+'</h3><p>'+v+'</p></div>').join('')
  $('#method').textContent=techniques[k][0]
  $('#ps').textContent=techniques[k][1]
+ $('#role').textContent={
+ p:'I wanted the gold lettering to remain legible through the water and reflected light. Compare the original packshot with the hibiscus composition at the liquid line.',
+ c:'I kept the curved roof as the visual anchor for an imagined Lagos gallery. The original hall and the waterfront concept share the same viewpoint.',
+ b:'My priority was to soften the green spill in the portrait while keeping the curls and catchlights distinct.',
+ o:'My brief was to clear the doorway and keep the tile pattern intact. The source shows why removing the shadow matters as much as removing the bin.'
+ }[k]
+ $('#cover').alt=title+' — finished study'
  $('#list').replaceChildren()
  for(let i=3;i>=0;i--){
  const row=document.createElement('div');row.className='layer';row.innerHTML='<label><input type="checkbox">'+regions[k][i]+'</label>'
@@ -78,7 +85,7 @@ async function openStudy(k){
  const [raw,alternate,...images]=await Promise.all([load(k+'0.webp'),load(k+'1.webp'),...[0,1,2,3].map(j=>load(k+j+'mask.png'))])
  if(request!==serial)return
  source=pixels(raw);assets={raw,alt:pixels(alternate),images,masks:images.map(pixels)}
- combine();draw();$('#status').textContent=''
+ combine();draw();$('#viewer').classList.remove('pending');$('#status').textContent=''
  }catch(e){if(request===serial)$('#status').textContent='Select the study again to reload its images.'}
 }
 for(const [i,k] of Object.keys(projects).entries()){
