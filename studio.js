@@ -58,7 +58,23 @@ c:['Four masked layers separate the skyline, concrete shell, galleries and plaza
 b:['Soft-edged masks isolate the coloured spill, forehead, cheek and lower face. Compare the cheek mask with the wider selection around the hairline.','Use a local Camera Raw tint adjustment to counter the green spill. On a separate layer, sample nearby skin with the Healing Brush. Use two masked Curves layers to dodge and burn while keeping texture visible.'],
 o:['Separate masks cover the carved door, stonework, step and pavement. Toggle the paving layer to see how far the shadow extends beyond the bag.','Use Content-Aware Fill for the rough opening. Set a plane in Vanishing Point for the pavement, then use the Clone Stamp on a new layer to match the tile joints. Check the edges of the step at full size.']
 }
+let replay
+function mountReplay(k){
+ const steps=['Source']
+ regions[k].forEach((name,j)=>steps.push('Mask · '+name,'0'+(j+1)+' · '+name))
+ replay=reviewPlayer($('#playback'),'Behind the edit',steps,i=>{
+  active=regions[k].map((_,j)=>j<Math.floor(i/2))
+  document.querySelectorAll('#list input').forEach((b,n)=>b.checked=active[3-n])
+  combine()
+  if(i%2)view(2,(i-1)/2)
+  else view(i===0?1:2)
+ },'The PSD contains a base image and four masked copies of a second image. This replay applies the saved masks in layer order to web previews. White reveals the alternate image, black retains the previous composite and grey blends the two. The sequence reconstructs the layer stack, not individual brush strokes.')
+}
+for(const target of ['#modes','#list','#reset','#slider']){
+ $(target).addEventListener(target==='#slider'?'input':'click',()=>replay?.reset())
+}
 async function openStudy(k){
+ replay?.destroy();replay=null
  let request=++serial;key=k;assets=null
  $('#status').textContent='';$('#viewer').classList.add('pending');$('#cover').src='studio/'+k+'2.webp';ctx.clearRect(0,0,W,H)
  let [short,type,title,brief]=projects[k]
@@ -85,7 +101,7 @@ async function openStudy(k){
  const [raw,alternate,...images]=await Promise.all([load(k+'0.webp'),load(k+'1.webp'),...[0,1,2,3].map(j=>load(k+j+'mask.png'))])
  if(request!==serial)return
  source=pixels(raw);assets={raw,alt:pixels(alternate),images,masks:images.map(pixels)}
- combine();draw();$('#viewer').classList.remove('pending');$('#status').textContent=''
+ combine();draw();mountReplay(k);$('#viewer').classList.remove('pending');$('#status').textContent=''
  }catch(e){if(request===serial)$('#status').textContent='Select the study again to reload its images.'}
 }
 for(const [i,k] of Object.keys(projects).entries()){

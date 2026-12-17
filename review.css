@@ -1,0 +1,16 @@
+.review{font:14px/1.45 Arial,sans-serif;margin:18px 0 10px;padding:16px 18px;background:#132d2c;color:#fff9ef;border-radius:12px;border:1px solid #ffffff32;text-align:left;letter-spacing:normal}
+.review .review-head,.review .review-line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap}
+.review .review-head strong{font:normal 21px Georgia;letter-spacing:-.03em}
+.review .review-head strong::before{display:none}
+.review .review-head span{color:#ffd19e;font:13px monospace;white-space:nowrap}
+.review .review-line{margin:13px 0}
+.review .review-line input{position:static;flex:1;width:30px;min-width:24px;height:32px;accent-color:#ffbe80;cursor:pointer;margin:0;opacity:1}
+.review .review-line button{display:inline-block;min-width:36px;padding:0 8px;height:38px;border:1px solid #ffffff80;border-radius:22px;font:16px Arial;background:transparent;color:white;cursor:pointer}
+.review .review-line button:first-child{background:#ffbe80;color:#15201d;border-color:transparent;min-width:80px;font:bold 14px Arial}
+.review .review-line button:disabled{opacity:.45;cursor:default}
+.review .review-line button:hover:not(:disabled){background:white;color:#15201d}
+.review :focus-visible{outline:3px solid #fff;outline-offset:3px}
+.review details{border-top:1px solid #ffffff40;margin-top:12px;padding-top:10px;color:#e2ebe8;font-size:14px}
+.review summary{color:#ffd19e;cursor:pointer;font-size:14px}
+.review details div{margin-top:8px}
+@media(max-width:520px){.review{padding:12px}.review .review-line{gap:5px}.review .review-head strong{font-size:18px}}

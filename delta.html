@@ -10,7 +10,7 @@
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
-</style><a class="skip-link" href="#main-content">Skip to content</a><header id="top"><a class="logo" href="./"><span class="mark"></span>Okoh Paschal Isioma</a><nav><a href="./">Portfolio</a><a href="./#about">About</a><a href="#edit">Compare</a><a href="#poster">Poster</a><span class="reach"><a class="email" href="mailto:paschalisioma@gmail.com">Email me ↗</a><a class="linkedin" href="https://www.linkedin.com/in/paschal-okoh-eng" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></span></nav></header>
+</style><link rel="stylesheet" href="review.css"><script src="review.js"></script><a class="skip-link" href="#main-content">Skip to content</a><header id="top"><a class="logo" href="./"><span class="mark"></span>Okoh Paschal Isioma</a><nav><a href="./">Portfolio</a><a href="./#about">About</a><a href="#edit">Compare</a><a href="#poster">Poster</a><span class="reach"><a class="email" href="mailto:paschalisioma@gmail.com">Email me ↗</a><a class="linkedin" href="https://www.linkedin.com/in/paschal-okoh-eng" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></span></nav></header>
 <main id="main-content" tabindex="-1"><section class="hero"><div><span class="tag">3D product design</span><h1>Delta<br> <i>FM</i></h1><p>A portable radio imagined for Warri. A woven grille, warm brass and a bright enamel shell bring the sound of the city into a tabletop object.</p>
 <div class="choices"><button aria-pressed="true" onclick="finish(0)"><b class="dot"></b>Enamel</button><button aria-pressed="false" onclick="finish(1)"><b class="dot" style="background:#28868a"></b>Marine</button></div><span class="hint">Okoh Paschal Isioma · Digital imaging</span></div>
 <figure><a id="full" href="amber.webp" target="_blank"><img id="hero" src="amber.webp" alt="Vermilion portable radio with a woven grille and brass handle"></a><div class="row"><small id="caption">Vermilion enamel</small><small>1440 × 1080 &nbsp; ↗</small></div></figure></section>
@@ -28,4 +28,13 @@ function finish(i){el('full').href=el('hero').src=i?'ocean.webp':'amber.webp';el
 function wipe(v){el('split').style.clipPath='inset(0 '+(100-v)+'% 0 0)';el('line').style.left=v+'%'}
 el('pins').innerHTML=[[311,75],[190,252],[403,242],[494,302]].map(([x,y],i)=>'<g transform="translate('+x+' '+y+')"><circle r="17" fill="#171d19" stroke="white" stroke-width="2"/><text fill="white" text-anchor="middle" y="6" font-size="18">'+(i+1)+'</text></g>').join('');
 function annotate(){let v=el('notes').hidden;el('notes').hidden=!v;el('pins').style.display=v?'block':'none';el('show').setAttribute('aria-pressed',v);el('show').textContent=v?'Hide annotations −':'Show annotations ＋'}
+const splitRange=document.querySelector('#edit figure > input')
+const finishes=reviewPlayer(splitRange.parentElement,'Material comparison',['Vermilion enamel','Compare the highlights','Marine rubber','Inspect the four details'],i=>{
+ const v=[100,50,0,50][i]
+ splitRange.value=v;wipe(v)
+ if((i===3)===el('notes').hidden)annotate()
+ el('line').style.visibility=(v===50?'visible':'hidden')
+},'Two Blender Cycles renders share the same camera position. The PSD stores the marine and enamel finishes on separate layers. The split view compares the highlights along the handle and cabinet.')
+splitRange.addEventListener('input',()=>{finishes.reset();el('line').style.visibility='visible'})
+el('show').addEventListener('click',finishes.reset)
 </script></html>

@@ -12,7 +12,7 @@ section{border-top:1px solid #ffffff36;padding:5vw 0;display:grid;grid-template-
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
-</style><a class="skip-link" href="#main-content">Skip to content</a><header id="top"><a href="./"><strong>Okoh Paschal Isioma</strong></a><nav><a href="./">Portfolio</a><a href="delta.html">Delta FM ↗</a><a href="./#about">About</a><span class="reach"><a class="email" href="mailto:paschalisioma@gmail.com">Email me ↗</a><a class="linkedin" href="https://www.linkedin.com/in/paschal-okoh-eng" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></span></nav></header>
+</style><link rel="stylesheet" href="review.css"><script src="review.js"></script><a class="skip-link" href="#main-content">Skip to content</a><header id="top"><a href="./"><strong>Okoh Paschal Isioma</strong></a><nav><a href="./">Portfolio</a><a href="delta.html">Delta FM ↗</a><a href="./#about">About</a><span class="reach"><a class="email" href="mailto:paschalisioma@gmail.com">Email me ↗</a><a class="linkedin" href="https://www.linkedin.com/in/paschal-okoh-eng" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></span></nav></header>
 <main id="main-content" tabindex="-1"><div class="bar title"><h1>The Signal <em>Keeper</em></h1><small>Surreal photomontage</small></div>
 <a href="hero.webp" class="wide" target="_blank"><img src="hero.webp" alt="Copper wires connect a record-shaped sun to a woman's braids above a riverside city"></a>
 <div class="bar intro"><p>At dusk in Warri, a radio repairer hears three notes on Delta FM. She knows them from the days when her parents ran the repair shop. Follow the copper wire from her braids to the sun, then look through her earring for a second horizon.</p><div class="links"><a target="_blank" href="hero.webp">Full artwork ↗</a><a target="_blank" href="base.webp">Source portrait ↗</a></div></div>
@@ -37,6 +37,12 @@ range.oninput=()=>f.style.setProperty('--pos',range.value+'%')
 let modes=['Compare','Before','After',focus+' ×2.8','Difference']
 function select(i){f.className='frame '+['','single source','single','single detail','difference'][i];tools.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));msg.textContent=['Drag across the image. Left shows the source, right shows the result.','Source image','Finished image','Detail from the finished image','Pixel difference between the two web images. Lighter areas indicate larger changes, including shifts in framing.'][i]}
 modes.forEach((label,i)=>{let b=document.createElement('button');b.textContent=label;b.onclick=()=>select(i);tools.append(b)});tools.insertAdjacentHTML('beforeend','<a href="'+after+'.webp" target="_blank">Full image ↗</a>');select(0)
+let cancelAudio=()=>{}
+const tour=reviewPlayer(s.querySelector('figure'),'Image comparison',['Source','Finished scene',focus+' · 2.8×','Difference','Final view'],i=>{
+ cancelAudio();select([1,2,3,4,2][i])
+},id==='screening'?'Two views of the jetty. The radio button plays the three notes that cue the projection.': 'The comparison PSD stores two full images on separate layers. This sequence shows both, enlarges the '+focus.toLowerCase()+' and calculates the pixel difference between the web previews.'+(id==='print'?' The print damage is simulated.':''))
+tools.addEventListener('click',tour.reset)
+range.addEventListener('input',tour.reset)
 if(id==='screening'){
  const intro=s.querySelector('aside')
  const play=document.createElement('button')
@@ -49,12 +55,14 @@ if(id==='screening'){
  const opening='Listen for the third note, or select Compare to drag between the two scenes.'
  let active=false
  const stop=()=>{active=false;audio.pause();audio.currentTime=0;play.textContent=label}
+ cancelAudio=()=>{stop();intro.textContent=ending}
+ document.addEventListener('reviewpause',()=>{if(active)cancelAudio()})
  const view=i=>{select(i);intro.textContent=i===1?opening:ending}
  view(1)
  tools.querySelectorAll('button').forEach((button,i)=>button.onclick=()=>{stop();view(i)})
  play.onclick=async()=>{
   if(active){stop();return}
-  view(1);active=true;play.textContent='■  Stop playback'
+  document.dispatchEvent(new Event('reviewpause'));tour.reset();view(1);active=true;play.textContent='■  Stop playback'
   try{await audio.play()}catch(e){if(active){stop();view(2);msg.textContent='Audio unavailable. The screening is shown below.'}return}
   function sync(){
    if(!active)return
